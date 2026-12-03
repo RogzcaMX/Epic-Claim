@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Epic-Claim</title>
+  <meta name="description" content="Discover the story behind Epic-Claim, its personal-use philosophy, and how it was vibe-coded with Gemini AI by Rogzca.">
+  
+  <!-- Favicon with logo -->
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/VchdQ5dQ/app-logo.jpg">
+
+  <!-- Google Fonts & Fontshare: Cabinet Grotesk + Plus Jakarta Sans + Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cabinet Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace']
+          },
+          colors: {
+            metal: {
+              silver: '#e8eaed',
+              darkPlate: '#111317',
+              borderPlate: '#d0d5dd',
+              accent: '#f97316'
+            }
+          }
+        }
+      }
+    }
+
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-hero { font-family: 'Cabinet Grotesk', sans-serif; }
+    .mono { font-family: 'Space Mono', monospace; }
+
+    /* Metallic ambient gradient */
+    .metallic-gradient {
+      background-color: #f1f3f6;
+      background-image: 
+        radial-gradient(at 90% 10%, rgba(251, 146, 60, 0.12) 0px, transparent 50%),
+        radial-gradient(at 10% 30%, rgba(203, 213, 225, 0.6) 0px, transparent 50%),
+        radial-gradient(at 50% 80%, rgba(148, 163, 184, 0.25) 0px, transparent 60%),
+        linear-gradient(180deg, #fafafb 0%, #e2e5e9 100%);
+      background-attachment: fixed;
+    }
+    .dark .metallic-gradient {
+      background-color: #07080a;
+      background-image: 
+        radial-gradient(at 85% 15%, rgba(249, 115, 22, 0.10) 0px, transparent 45%),
+        radial-gradient(at 15% 40%, rgba(30, 41, 59, 0.5) 0px, transparent 50%),
+        linear-gradient(180deg, #090a0d 0%, #101217 60%, #08090b 100%);
+      background-attachment: fixed;
+    }
+
+    /* Translucent brushed aluminum card */
+    .aluminum-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+    }
+    .dark .aluminum-card {
+      background: rgba(17, 20, 26, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.75);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between metallic-gradient text-slate-900 dark:text-[#cbd5e1] transition-colors duration-150 antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+
+  <!-- Calibrated Navbar (Static / Relative z-50 to prevent overlap) -->
+  <header class="border-b border-black/10 dark:border-white/10 bg-white/80 dark:bg-[#111317]/90 backdrop-blur-xl relative z-50 transition-colors duration-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
+      
+      <!-- Brand Hardware -->
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3.5 group shrink-0">
+        <div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden border border-black/20 dark:border-white/20 shadow-xs group-hover:scale-105 transition-transform shrink-0">
+          <img src="https://i.ibb.co/VchdQ5dQ/app-logo.jpg" alt="Epic-Claim Logo" class="w-full h-full object-cover">
+        </div>
+        <div>
+          <span class="font-hero font-black text-base sm:text-lg tracking-tight uppercase text-black dark:text-[#e6edf3] whitespace-nowrap">Epic-Claim</span>
+          <span class="block mono text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 font-semibold -mt-0.5 whitespace-nowrap">v3.0 «Yei»</span>
+        </div>
+      </a>
+
+      <!-- Mobile / Narrow-Window Controls: ES Switcher, Theme & Hamburger -->
+      <div class="flex items-center gap-2 lg:hidden shrink-0">
+        <a href="../acerca-de.html" title="Cambiar a Español" class="mono text-[11px] font-bold px-2.5 py-1.5 rounded-md border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white transition flex items-center gap-1">
+          <i class="fa-solid fa-globe text-xs"></i> ES
+        </a>
+        <button id="theme-toggle-mobile" type="button" aria-label="Toggle theme" class="w-9 h-9 rounded-lg border border-black/15 dark:border-white/15 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer">
+          <i class="fa-solid fa-moon text-xs dark:hidden text-slate-700"></i>
+          <i class="fa-solid fa-sun text-xs hidden dark:inline text-amber-500"></i>
+        </button>
+        <button id="menu-toggle" type="button" aria-label="Toggle navigation menu" class="w-9 h-9 rounded-lg border border-black/15 dark:border-white/15 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer text-slate-800 dark:text-slate-200">
+          <i id="menu-icon-open" class="fa-solid fa-bars text-sm"></i>
+          <i id="menu-icon-close" class="fa-solid fa-xmark text-sm hidden"></i>
+        </button>
+      </div>
+
+      <!-- Navbar Links & Controls (Desktop lg:) -->
+      <nav class="hidden lg:flex items-center gap-2 xl:gap-3 text-xs font-semibold uppercase tracking-wider shrink-0">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10 transition whitespace-nowrap">Home</a>
+        <a href="faq.html" class="px-3 py-1.5 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10 transition whitespace-nowrap">FAQ</a>
+        <a href="details.html" class="px-3 py-1.5 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10 transition whitespace-nowrap">Features</a>
+        <a href="about.html" class="px-3.5 py-1.5 rounded-lg bg-black text-white dark:bg-zinc-200 dark:text-black font-bold shadow-xs transition whitespace-nowrap">About</a>
+
+        <div class="h-4 w-[1px] bg-black/10 dark:bg-white/10 mx-0.5"></div>
+
+        <!-- Language Switcher: points to Spanish Acerca De -->
+        <a href="../acerca-de.html" title="Cambiar a Español" class="mono text-[11px] font-bold px-2.5 py-1 rounded-md border border-black/15 dark:border-white/15 hover:border-black dark:hover:border-white transition flex items-center gap-1 whitespace-nowrap">
+          <i class="fa-solid fa-globe text-xs"></i> ES
+        </a>
+
+        <!-- Ko-Fi Button -->
+        <a href="https://ko-fi.com/rogzca" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 text-xs font-bold hover:bg-amber-500 hover:text-black transition shadow-xs whitespace-nowrap">
+          <i class="fa-solid fa-mug-hot text-[11px]"></i>
+          <span>Ko-Fi</span>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/RogzcaMX/Epic-Claim" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black/15 dark:border-white/15 text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10 text-xs font-bold transition whitespace-nowrap">
+          <i class="fa-brands fa-github text-sm"></i>
+          <span>GitHub</span>
+        </a>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-9 h-9 rounded-lg border border-black/15 dark:border-white/15 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer shrink-0">
+          <i id="theme-toggle-dark-icon" class="fa-solid fa-moon text-xs hidden text-slate-700"></i>
+          <i id="theme-toggle-light-icon" class="fa-solid fa-sun text-xs hidden text-amber-500"></i>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile Dropdown Menu (< lg) -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#111317]/95 backdrop-blur-xl px-6 py-5 space-y-4">
+      <nav class="flex flex-col gap-2 text-xs font-semibold uppercase tracking-wider">
+        <a href="index.html" class="px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10 transition">Home</a>
+        <a href="faq.html" class="px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10 transition">FAQ</a>
+        <a href="details.html" class="px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10 transition">Features</a>
+        <a href="about.html" class="px-4 py-2.5 rounded-xl bg-black text-white dark:bg-zinc-200 dark:text-black font-bold shadow-xs">About</a>
+      </nav>
+      <div class="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3">
+        <a href="https://ko-fi.com/rogzca" target="_blank" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 text-xs font-bold hover:bg-amber-500 hover:text-black transition shadow-xs">
+          <i class="fa-solid fa-mug-hot text-[11px]"></i>
+          <span>Ko-Fi</span>
+        </a>
+        <a href="https://github.com/RogzcaMX/Epic-Claim" target="_blank" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-black/15 dark:border-white/15 text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10 text-xs font-bold transition">
+          <i class="fa-brands fa-github text-sm"></i>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-6 py-16 flex-grow">
+    
+    <!-- Page Header -->
+    <div class="text-center mb-14">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-black/15 dark:border-white/15 bg-white/50 dark:bg-black/40 backdrop-blur-md text-slate-800 dark:text-slate-300 text-xs font-semibold mb-6 shadow-xs">
+        <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+        <span class="mono">Version 3.0 «Yei»</span>
+      </div>
+      <h1 class="font-hero text-4xl sm:text-6xl font-black uppercase tracking-[-0.03em] leading-[1.02] text-black dark:text-[#e6edf3] mb-4">
+        Behind the Project
+      </h1>
+      <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+        Built by <span class="text-black dark:text-white font-bold">Rogzca Developer</span> with assistance from <span class="text-orange-600 dark:text-orange-500 font-bold">Gemini AI</span>.
+      </p>
+    </div>
+
+    <div class="space-y-8">
+      
+      <!-- 1. Origin & Philosophy -->
+      <div class="aluminum-card p-6 sm:p-8 rounded-3xl">
+        <div class="flex items-center gap-3.5 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-black/5 dark:bg-white/10 text-orange-600 dark:text-orange-500 flex items-center justify-center text-lg border border-black/10 dark:border-white/10">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-black dark:text-[#e6edf3] tracking-tight">
+            How and why was Epic-Claim born?
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed mb-4 text-slate-700 dark:text-slate-300">
+          One day, while claiming the weekly free games, a simple thought crossed my mind: <em>"Is there an easier way to avoid all the annoyance of constantly logging in and out of different accounts?"</em>.
+        </p>
+        <p class="text-sm leading-relaxed mb-5 text-slate-700 dark:text-slate-300">
+          It was simply created so that lazy users, like its creator, have an effortless and less tedious way to claim Epic Games freebies. Especially tailored for those of us who manage multiple accounts and dread manually switching sessions in a web browser.
+        </p>
+        <div class="border-l-2 border-orange-500 pl-4 py-1">
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400 italic">
+            "Does this make me a developer? Not at all. My job was shaping the application, designing features, guiding Gemini throughout the process, testing in real time, and fixing bugs along the way. But hey, I learned plenty in the process."
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. Personal Use & Ethical Statement -->
+      <div class="aluminum-card p-6 sm:p-8 rounded-3xl">
+        <div class="flex items-center gap-3.5 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-black/5 dark:bg-white/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg border border-black/10 dark:border-white/10">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-black dark:text-[#e6edf3] tracking-tight">
+            Personal Use & Ethical Commitment
+          </h2>
+        </div>
+        <ul class="space-y-3.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <li class="flex items-start gap-3">
+            <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1"></i>
+            <span><strong class="text-black dark:text-white">Personal and free project:</strong> Non-profit use. Any commercial sale or reproduction of this app is strictly prohibited.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1"></i>
+            <span><strong class="text-black dark:text-white">Not a hacking tool:</strong> The app does not bypass security protections nor does it circumvent Epic Games payments. It only provides direct navigation to official $0 promotional offers.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1"></i>
+            <span><strong class="text-black dark:text-white">Guaranteed privacy:</strong> No remote servers, trackers, or analytics. Your session credentials never leave your personal device.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 3. Technical Compatibility -->
+      <div class="aluminum-card p-6 sm:p-8 rounded-3xl">
+        <div class="flex items-center gap-3.5 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-black/5 dark:bg-white/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg border border-black/10 dark:border-white/10">
+            <i class="fa-brands fa-android"></i>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-black dark:text-[#e6edf3] tracking-tight">
+            Compatibility & Requirements
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
+          The app was built with broad support for modern and legacy Android devices:
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white/40 dark:bg-black/40 border border-black/10 dark:border-white/10">
+            <span class="block font-bold text-black dark:text-white text-sm mb-1">Android 5.0 (Lollipop) and up</span>
+            <span class="text-slate-600 dark:text-slate-400">Compatible with the vast majority of Android smartphones and tablets on the market.</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/40 dark:bg-black/40 border border-black/10 dark:border-white/10">
+            <span class="block font-bold text-black dark:text-white text-sm mb-1">Zero Google Services Dependencies</span>
+            <span class="text-slate-600 dark:text-slate-400">Runs smoothly on de-Googled devices and custom ROMs without requiring Google Play Services.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Contact Channels -->
+      <div class="aluminum-card p-6 sm:p-8 rounded-3xl">
+        <div class="flex items-center gap-3.5 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-black/5 dark:bg-white/10 text-violet-600 dark:text-violet-400 flex items-center justify-center text-lg border border-black/10 dark:border-white/10">
+            <i class="fa-solid fa-envelope-open-text"></i>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-black dark:text-[#e6edf3] tracking-tight">
+            Contact & Feedback
+          </h2>
+        </div>
+        <p class="text-sm text-slate-700 dark:text-slate-300 mb-6">
+          Have questions, spotted a bug, or just want to share your thoughts? Feel free to reach out directly:
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <a href="mailto:soporte_rogzca@yahoo.com" class="p-5 rounded-2xl bg-white/40 dark:bg-black/40 border border-black/10 dark:border-white/10 hover:border-orange-500/50 transition flex items-start gap-3.5 group">
+            <i class="fa-solid fa-bug text-orange-600 dark:text-orange-500 mt-1"></i>
+            <div>
+              <span class="block text-sm font-bold text-black dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-500 transition-colors">Support & Bug Reports</span>
+              <span class="mono text-xs text-slate-500 dark:text-slate-400 block mt-0.5">soporte_rogzca@yahoo.com</span>
+              <span class="block text-[11px] text-slate-500 dark:text-slate-500 mt-1.5">Please include device model & Android version when reporting issues.</span>
+            </div>
+          </a>
+
+          <a href="mailto:feedback_rogzca@yahoo.com" class="p-5 rounded-2xl bg-white/40 dark:bg-black/40 border border-black/10 dark:border-white/10 hover:border-amber-500/50 transition flex items-start gap-3.5 group">
+            <i class="fa-solid fa-comments text-amber-500 mt-1"></i>
+            <div>
+              <span class="block text-sm font-bold text-black dark:text-white group-hover:text-amber-500 transition-colors">Feedback & General Thoughts</span>
+              <span class="mono text-xs text-slate-500 dark:text-slate-400 block mt-0.5">feedback_rogzca@yahoo.com</span>
+              <span class="block text-[11px] text-slate-500 dark:text-slate-500 mt-1.5">Opinions, suggestions, or general impressions.</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5. Ko-Fi Card -->
+      <div class="aluminum-card p-8 sm:p-10 rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        <div>
+          <span class="mono text-[11px] uppercase tracking-widest text-orange-600 dark:text-orange-500 font-bold block mb-1">VOLUNTARY SUPPORT</span>
+          <h3 class="font-display text-2xl font-bold text-black dark:text-[#e6edf3] mb-1 tracking-tight">
+            Want to support the project?
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-lg">
+            If the app saves you time week after week, feel free to buy me a coffee to support continued maintenance.
+          </p>
+        </div>
+        <a href="https://ko-fi.com/rogzca" target="_blank" class="shrink-0 flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 px-6 py-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider transition shadow-md">
+          <i class="fa-solid fa-mug-hot"></i> Buy me a coffee on Ko-Fi
+        </a>
+      </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="mt-14 text-center">
+      <a href="index.html" class="inline-flex items-center gap-2 border border-black/20 dark:border-white/20 bg-white/50 dark:bg-black/40 backdrop-blur-md hover:bg-white dark:hover:bg-zinc-800 px-7 py-3.5 rounded-xl font-mono text-xs uppercase font-bold text-black dark:text-slate-200 transition shadow-xs">
+        <i class="fa-solid fa-arrow-left"></i> Back to Home
+      </a>
+    </div>
+  </main>
+
+  <!-- Metallic Footer -->
+  <footer class="border-t border-black/10 dark:border-white/10 py-10 text-xs mono text-slate-500 transition-colors duration-200 text-center">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="font-bold text-black dark:text-[#e6edf3]">© 2026 Epic-Claim — Created by Rogzca. Not affiliated with Epic Games, Inc.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts: Theme & Mobile Hamburger Menu -->
+  <script>
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeToggleMobileBtn = document.getElementById('theme-toggle-mobile');
+    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    function updateIcons() {
+      if (document.documentElement.classList.contains('dark')) {
+        if (themeToggleLightIcon) themeToggleLightIcon.classList.remove('hidden');
+        if (themeToggleDarkIcon) themeToggleDarkIcon.classList.add('hidden');
+      } else {
+        if (themeToggleDarkIcon) themeToggleDarkIcon.classList.remove('hidden');
+        if (themeToggleLightIcon) themeToggleLightIcon.classList.add('hidden');
+      }
+    }
+
+    updateIcons();
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      if (document.documentElement.classList.contains('dark')) {
+        localStorage.setItem('theme', 'dark');
+      } else {
+        localStorage.setItem('theme', 'light');
+      }
+      updateIcons();
+    }
+
+    if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+    if (themeToggleMobileBtn) themeToggleMobileBtn.addEventListener('click', toggleTheme);
+
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+        menuIconOpen.classList.toggle('hidden');
+        menuIconClose.classList.toggle('hidden');
+      });
+    }
+  </script>
+
+</body>
+</html>
