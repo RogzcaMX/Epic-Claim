@@ -33,11 +33,12 @@
 
 - 👥 **Soporte Multicuenta Sin Límites:** Vincula todas las cuentas que quieras y alterna entre ellas con un solo toque/clic desde la barra superior.
 - ⚡ **Canje Asistido Rápido:** Acceso directo a la pasarela de $0 con la sesión inyectada por cookies. Confirma el pedido y registra el canje.
+- 🔒 **Sesiones Persistentes (Android V3.0):** Con la nueva arquitectura de perfiles aislados en Android, ¡las cuentas se mantienen autenticadas por semanas sin que caduquen las sesiones!
 - 📦 **Insignia "En Biblioteca":** Identifica al instante si la cuenta activa ya reclamó el título actual para no repetir procesos ni gastar datos.
 - 📜 **Historial Independiente por Cuenta:** Cada perfil lleva su propio registro de juegos canjeados con fecha, hora y buscador en tiempo real.
 - 🔔 **Alertas en Segundo Plano:** Notificaciones automáticas configurables para el reseteo oficial de Epic (jueves 15:00 UTC), cada 24 horas o en horarios personalizados.
 - 🔒 **100% Privado y Local:** Sin servidores externos ni telemetría oculta. Tus sesiones se almacenan cifradas localmente en tu dispositivo mediante AES-256.
-- 🎨 **Personalización Total:** Interfaz adaptativa para móvil y escritorio, soporte de Tema Oscuro y selector dinámico de idioma (Español e Inglés).
+- 🌍 **Soporte Multilingüe Extendido (18 Idiomas):** Interfaz adaptativa para móvil y escritorio con selector dinámico de idioma.
 
 ---
 
@@ -52,24 +53,27 @@
 
 ## 📥 Descarga e Instalación
 
-Dirígete a la sección de [Releases de GitHub](https://github.com/RogzcaMX/Epic-Claim/releases) y descarga el archivo correspondiente a tu sistema operativo:
+Dirígete a la sección de [Releases de GitHub](https://github.com/RogzcaMX/Epic-Claim/releases) y descarga la versión correspondiente a tu sistema operativo:
 
-### 📱 Android
-1. Descarga el paquete `.apk` más reciente (ej. `Epic-Claim.v1.0.Archikos.apk`).
-2. Abre el archivo en tu dispositivo y concede permisos de instalación desde orígenes desconocidos si el sistema lo requiere.
-3. Inicia la app y vincula tus perfiles.
+### 📱 Android (Nueva Versión 3.0 «Yei» 🎉)
+1. Descarga el paquete `.apk` más reciente de la **Versión 3.0 «Yei»** (ej. `Epic-Claim.v3.0.Yei.apk`).
+2. **¡Sesiones Persistentes!** Gracias a la nueva tecnología de perfiles independientes, tus cuentas se mantendrán autenticadas semana tras semana sin cerrarse.
+3. Abre el archivo en tu dispositivo y concede permisos de instalación desde orígenes desconocidos si el sistema lo requiere.
+4. *Nota si vienes de V2:* Exporta tus cuentas desde Ajustes en la V2, instálate la V3 e impórtalas para conservar todo tu historial de canjes.
 
 ### 💻 Windows
-Elige la versión adecuada desde los binarios adjuntos (*Assets*):
-* **Instalador de 64 bits (Recomendado):** `Epic-Claim.v1.0.Archikos.x64.Windows.exe`
-* **Instalador de 32 bits:** `Epic-Claim.v1.0.Archikos.x32.Windows.exe`
-* **Versión Portable:** `Epic-Claim.v1.0.Archikos.Portable.Windows.rar` *(descomprime la carpeta y ejecuta directamente la aplicación sin necesidad de instalación)*.
+- 🚀 **Versión 3.0:** *¡Próximamente!* La nueva versión V3 con todas las mejoras está en desarrollo para Windows.
+- 📦 **Versión 1.0 (Disponible actualmente):** Si deseas usar la aplicación en escritorio mientras tanto, la V1.0 sigue disponible en Releases:
+  * **Instalador de 64 bits:** `Epic-Claim.v1.0.Archikos.x64.Windows.exe`
+  * **Instalador de 32 bits:** `Epic-Claim.v1.0.Archikos.x32.Windows.exe`
+  * **Versión Portable:** `Epic-Claim.v1.0.Archikos.Portable.Windows.rar` *(descomprime la carpeta y ejecuta directamente la aplicación)*.
 
 ### 🐧 Linux
-Descarga el formato correspondiente a tu distribución:
-* **Paquete Debian / Ubuntu / Mint (.deb):** `Epic-Claim.v1.0.Archikos.amd64.Linux.deb`
-* **Paquete Fedora / RHEL / openSUSE (.rpm):** `Epic-Claim.v1.0.Archikos.x86_64.Linux.rpm`
-* **Universal (AppImage):** `Epic-Claim.v1.0.Archikos.Linux.Universal.AppImage` *(asigna permisos de ejecución mediante `chmod +x` y ejecuta directamente)*.
+- 🚀 **Versión 3.0:** *¡Próximamente!* La nueva versión V3 estará disponible muy pronto para Linux.
+- 📦 **Versión 1.0 (Disponible actualmente):** La versión V1.0 se encuentra totalmente funcional y disponible en la sección de Releases:
+  * **Paquete Debian / Ubuntu / Mint (.deb):** `Epic-Claim.v1.0.Archikos.amd64.Linux.deb`
+  * **Paquete Fedora / RHEL / openSUSE (.rpm):** `Epic-Claim.v1.0.Archikos.x86_64.Linux.rpm`
+  * **Universal (AppImage):** `Epic-Claim.v1.0.Archikos.Linux.Universal.AppImage` *(asigna permisos de ejecución con `chmod +x` y ejecuta directamente)*.
 
 ---
 
@@ -88,9 +92,9 @@ No. La aplicación no tiene servidores intermedios, bases de datos ni conexión 
 </details>
 
 <details>
-<summary><b>¿Por qué después de unos días me pide renovar sesión?</b></summary>
+<summary><b>¿Por qué en versiones anteriores me pedía renovar sesión periódicamente?</b></summary>
 <br>
-Epic Games invalida las cookies de sesión periódicamente por seguridad. Cuando esto pase, solo pulsa en el menú de cuentas la opción <i>Reiniciar sesión de Cuenta</i> para renovar las credenciales sin perder tu historial acumulado.
+En versiones anteriores (Android V1/V2 y Escritorio V1), Epic Games invalidaba las cookies de sesión con frecuencia. <b>¡Esto fue resuelto en Android V3.0 «Yei»!</b> Con la nueva tecnología de perfiles aislados, la sesión se mantiene viva de forma permanente durante semanas. (Próximamente disponible también para Windows y Linux).
 </details>
 
 ---
